@@ -528,13 +528,13 @@ details.tp h3{margin:0}
 const IG='https://www.instagram.com/';
 const reels=[
  {img:'r_naprolab',url:IG+'reel/DCH1bT7Pz9k/',brand:'Naprolab',f:'48 mil seguidores',cat:'Belleza',title:'Rutina de cabello antes del gym',desc:'Reel de producto con una rutina real: gancho en los primeros segundos, beneficios claros y llamado a la acción hacia la tienda.'},
- {img:'r_napro2',url:IG+'reel/CyOQXVoMZSp/',brand:'Naprolab',f:'48 mil seguidores',cat:'Belleza',title:'Los productos que uso',desc:'Testimonio de uso continuo: qué productos uso, cómo los aplico y el resultado en mi cabello.'},
+ {img:'r_napro2',url:IG+'reel/CyOQXVoMZSp/',noembed:1,brand:'Naprolab',f:'48 mil seguidores',cat:'Belleza',title:'Los productos que uso',desc:'Testimonio de uso continuo: qué productos uso, cómo los aplico y el resultado en mi cabello.'},
  {img:'r_juan',url:IG+'reel/DedJg7rxHPF/',brand:'Juan Bermúdez Style',f:'9.971 seguidores',cat:'Belleza',title:'Mi cambio a balayage',desc:'Experiencia de salón contada en primera persona: el proceso, el resultado y por qué recomiendo al estilista.'},
- {img:'r_dental',url:IG+'reel/DQSCQ9MjvW4/',brand:'Dra. Ana María Suárez',f:'2.530 seguidores',cat:'Salud',title:'Mi aclaramiento dental',desc:'Contenido de confianza para un servicio de salud: miedos comunes, la experiencia real y el resultado.'},
- {img:'r_herbanna',url:IG+'reel/Cw1HgNlsq8i/',brand:'Herbanna',f:'',cat:'Salud',title:'3 meses cuidando mi piel',desc:'Reseña después de tres meses de uso: rutina, textura y cambios en la piel.'},
+ {img:'r_dental',url:IG+'reel/DQSCQ9MjvW4/',noembed:1,brand:'Dra. Ana María Suárez',f:'2.530 seguidores',cat:'Salud',title:'Mi aclaramiento dental',desc:'Contenido de confianza para un servicio de salud: miedos comunes, la experiencia real y el resultado.'},
+ {img:'r_herbanna',url:IG+'reel/Cw1HgNlsq8i/',noembed:1,brand:'Herbanna',f:'',cat:'Salud',title:'3 meses cuidando mi piel',desc:'Reseña después de tres meses de uso: rutina, textura y cambios en la piel.'},
  {img:'r_enjoy',url:IG+'reel/C5zNhxLOAz1/',brand:'Enjoy Real Nutrition',f:'22,6 mil seguidores',cat:'Bienestar',title:'Reseña de producto',desc:'Reseña de suplemento contada con naturalidad, publicada en la cuenta de la marca.'},
  {img:'r_cafe',url:IG+'reel/DMGgnLvueYM/',brand:'Café Belisario Marín',f:'2.744 seguidores',cat:'Gastronomía',title:'Nuevo café en Cali',desc:'Visita al local para dar a conocer un café nuevo: ambiente, carta y experiencia.'},
- {img:'r_perfume',url:IG+'p/C4PA5u0Mfg1/',brand:'Producción de fragancias',f:'',cat:'Moda y fragancias',title:'Sesión de producción',desc:'Fotografía de producto con fragancias para catálogo y redes.'},
+ {img:'r_perfume',url:IG+'p/C4PA5u0Mfg1/',noembed:1,brand:'Producción de fragancias',f:'',cat:'Moda y fragancias',title:'Sesión de producción',desc:'Fotografía de producto con fragancias para catálogo y redes.'},
  {img:'r_toys',url:IG+'reel/DGwPlBOsqW9/',brand:'Toys Market Cali',f:'23,4 mil seguidores',cat:'Familia',title:'¿Qué vendemos en Toys Market?',desc:'Recorrido por la tienda para mostrar categorías y motivar la visita.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -574,8 +574,8 @@ R.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();ste
 const M=document.getElementById('modal');let last=null;
 const canEmbed=!/claude/.test(location.hostname)&&location.protocol.startsWith('http');
 function show(i){idx=(i+shown.length)%shown.length;const r=shown[idx];const P=document.getElementById('mposter');
-  if(canEmbed){P.innerHTML='';const f=document.createElement('iframe');f.src=r.url+'embed/';f.title='Video: '+r.title;f.loading='lazy';f.allow='autoplay; encrypted-media';P.append(f);}
-  else{P.innerHTML='';const im=document.createElement('img');im.id='mimg';im.src=''+r.img+'.jpg';im.alt='Portada del reel: '+r.title;P.append(im);}
+  if(canEmbed&&!r.noembed){P.innerHTML='';const f=document.createElement('iframe');f.src=r.url+'embed/';f.title='Video: '+r.title;f.loading='lazy';f.allow='autoplay; encrypted-media';P.append(f);}
+  else{P.innerHTML='';const im=document.createElement('img');im.style.cursor='pointer';im.onclick=()=>{location.href=r.url};im.id='mimg';im.src=''+r.img+'.jpg';im.alt='Portada del reel: '+r.title;P.append(im);}
   document.getElementById('mcat').textContent=r.cat;document.getElementById('mt').textContent=r.title;
   document.getElementById('mbrand').textContent=r.brand+(r.f?' · '+r.f:'');document.getElementById('mdesc').textContent=r.desc;
   document.getElementById('mlink').href=r.url;}
